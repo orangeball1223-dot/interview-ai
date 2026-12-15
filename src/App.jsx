@@ -365,7 +365,7 @@ alert('PDFの内容をプロフィールに反映しました！')
         return
       }
 
-      const analyzeResponse = await fetch('http://localhost:3001/api/analyze-job', {
+      const analyzeResponse = await fetch('https://interview-ai-ycc4.onrender.com/api/analyze-job', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
