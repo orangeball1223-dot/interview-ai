@@ -8,6 +8,8 @@ const [answer, setAnswer] = useState('')
 const [status, setStatus] = useState('待機中')
 const [history, setHistory] = useState([])
 const [profileLoaded, setProfileLoaded] = useState(false)
+const [resumeStatus, setResumeStatus] = useState('')
+const [jobStatus, setJobStatus] = useState('')
 
   const [profile, setProfile] = useState({
     career: '',
@@ -47,7 +49,29 @@ useEffect(() => {
   return (
     <div style={styles.container}>
       <div style={styles.card}>
-        <h1>面接の振り返り</h1>
+        <div style={{
+  background: '#142B49',
+  padding: '28px',
+  borderRadius: '14px',
+  marginBottom: '30px',
+}}>
+  <h1 style={{
+    color: '#FFFFFF',
+    margin: 0,
+    fontSize: '28px',
+    fontWeight: '700',
+  }}>
+    面接の振り返り
+  </h1>
+
+  <p style={{
+    color: '#CBD5E1',
+    marginTop: '12px',
+    fontSize: '15px',
+  }}>
+    AI面接での質問と回答を振り返りましょう。
+  </p>
+</div>
         {profile.companyName && (
   <div style={styles.companyCard}>
     <div style={{ fontSize: "14px", fontWeight: "bold", marginBottom: "8px" }}>
@@ -74,14 +98,31 @@ useEffect(() => {
         )}
 
       <button
-  style={styles.mainButton}
+  style={{
+    ...styles.mainButton,
+    background: '#3B73C5',
+    color: '#FFFFFF',
+    padding: '14px 24px',
+    borderRadius: '10px',
+    fontWeight: '700',
+    marginRight: '12px',
+    boxShadow: '0 4px 12px rgba(59, 115, 197, 0.2)',
+  }}
   onClick={() => window.print()}
 >
   PDFで保存
 </button>
 
 <button
-  style={styles.mainButton}
+  style={{
+    ...styles.mainButton,
+    background: '#FFFFFF',
+    color: '#142B49',
+    border: '1px solid #CBD5E1',
+    padding: '14px 24px',
+    borderRadius: '10px',
+    fontWeight: '600',
+  }}
   onClick={() => setPage('profile')}
 >
   プロフィールに戻る
@@ -94,20 +135,56 @@ useEffect(() => {
     return (
       <div style={styles.container}>
         <div style={styles.card}>
-          <h1>🎤 リアルタイム面接AI</h1>
+          <div style={{
+  background: '#142B49',
+  padding: '28px',
+  borderRadius: '14px',
+  marginBottom: '30px',
+}}>
+  <h1 style={{
+    color: '#ffffff',
+    margin: 0,
+    fontSize: '28px',
+    fontWeight: '700',
+  }}>
+    🎤 リアルタイム面接AI
+  </h1>
 
-          <p style={styles.subTitle}>
-            面接官の質問を聞いて、AIが回答を生成します。
-          </p>
+  <p style={{
+    color: '#CBD5E1',
+    marginTop: '12px',
+    fontSize: '15px',
+  }}>
+    面接官の質問を聞いて、AIが回答を生成します。
+  </p>
+</div>
 
           <button
-            style={styles.mainButton}
+            style={{
+  ...styles.mainButton,
+  background: '#FFFFFF',
+  color: '#142B49',
+  border: '1px solid #CBD5E1',
+  padding: '14px 20px',
+  borderRadius: '10px',
+  fontWeight: '600',
+  marginRight: '12px',
+}}
             onClick={() => setPage('profile')}
           >
             ← プロフィールに戻る
           </button>
           <button
-  style={styles.mainButton}
+  style={{
+  ...styles.mainButton,
+  background: '#3B73C5',
+  color: '#FFFFFF',
+  border: 'none',
+  padding: '14px 20px',
+  borderRadius: '10px',
+  fontWeight: '700',
+  boxShadow: '0 4px 12px rgba(59, 115, 197, 0.2)',
+}}
   onClick={() => setPage('review')}
 >
   面接を終了して振り返る
@@ -128,7 +205,16 @@ useEffect(() => {
           </div>
 
           <button
-  style={styles.mainButton}
+  style={{
+  ...styles.mainButton,
+  background: '#3B73C5',
+  color: '#ffffff',
+  padding: '16px 28px',
+  borderRadius: '12px',
+  fontSize: '16px',
+  fontWeight: '700',
+  boxShadow: '0 6px 18px rgba(59, 115, 197, 0.25)',
+}}
   onClick={() => {
     alert('ボタン押せた！')
     const SpeechRecognition =
@@ -195,15 +281,56 @@ setHistory((prev) => [
   return (
     <div style={styles.container}>
       <div style={styles.card}>
-        <h1>面接AI</h1>
+        <div
+  style={{
+    background: '#142B49',
+    padding: '24px',
+    borderRadius: '14px',
+    marginBottom: '30px',
+    color: '#ffffff',
+  }}
+>
+  <h1 style={{ color: '#ffffff', margin: 0 }}>
+    面接AI
+  </h1>
 
-        <p style={styles.subTitle}>
-          あなた専用のリアルタイム面接アシスタント
-        </p>
+  <p style={{ color: '#CBD5E1', marginTop: '10px' }}>
+    リアルタイム面接をAIがサポート
+  </p>
+</div>
 
-        <h2>📄 STEP 1｜履歴書・職務経歴書</h2>
+        
+<div style={{
+  background: '#F8FAFC',
+  border: '1px solid #DBEAFE',
+  borderRadius: '16px',
+  padding: '24px',
+  marginBottom: '28px',
+  boxShadow: '0 6px 20px rgba(15, 23, 42, 0.06)',
+}}>
+      <h2 style={{
+  display: 'flex',
+  alignItems: 'center',
+  gap: '12px',
+  marginBottom: '24px',
+  color: '#142B49',
+  fontSize: '22px',
+}}>
+  <span style={{
+    background: '#3B73C5',
+    color: '#ffffff',
+    padding: '6px 12px',
+    borderRadius: '8px',
+    fontSize: '14px',
+    fontWeight: '700',
+    whiteSpace: 'nowrap',
+  }}>
+    STEP 01
+  </span>
+  履歴書・職務経歴書
+</h2>
 
-        <div style={styles.uploadBox}>
+        <div className="resume-upload-box" style={styles.uploadBox}>
           <p>📎 履歴書・職務経歴書をアップロード</p>
           <label style={{ display: 'inline-block', padding: '12px 20px', background: '#111827', color: '#fff', borderRadius: '8px', cursor: 'pointer' }}>
   📎 PDFを選択
@@ -218,7 +345,7 @@ setHistory((prev) => [
 
   const formData = new FormData()
   formData.append('pdf', file)
-
+setResumeStatus('PDFを読み込んでいます…')
   try {
     const response = await fetch('https://interview-ai-ycc4.onrender.com/api/pdf', {
       method: 'POST',
@@ -227,11 +354,12 @@ setHistory((prev) => [
 
     const data = await response.json()
 
-    if (!response.ok) {
-      alert(data.error || 'PDFの読み取りに失敗しました')
-      return
-    }
-
+if (!response.ok) {
+  setResumeStatus('PDFの読み取りに失敗しました')
+  alert(data.error || 'PDFの読み取りに失敗しました')
+  return
+}
+setResumeStatus('AIが内容を解析しています…')
     const analyzeResponse = await fetch('https://interview-ai-ycc4.onrender.com/api/analyze-profile', {
   method: 'POST',
   headers: {
@@ -245,6 +373,7 @@ setHistory((prev) => [
 const analyzedProfile = await analyzeResponse.json()
 
 if (!analyzeResponse.ok) {
+  setResumeStatus('AIによるプロフィール解析に失敗しました')
   alert(analyzedProfile.error || 'プロフィール解析に失敗しました')
   return
 }
@@ -253,19 +382,68 @@ setProfile((prev) => ({
   ...prev,
   ...analyzedProfile,
 }))
+setResumeStatus('解析が完了しました！')
 alert('PDFの内容をプロフィールに反映しました！')
 } catch (error) {
+  setResumeStatus('通信エラーが発生しました')
     alert('PDFサーバーとの通信に失敗しました')
   }
 }}
   />
 </label>
-          <p style={styles.smallText}>
-            ※ PDF機能はこれから追加します
-          </p>
-        </div>
+         <p style={styles.smallText}>
+  ※ PDFをアップロードすると、内容をAIが解析してプロフィールに反映します。
+</p>
 
-        <h2>✏️ STEP 2｜あなたについて</h2>
+{resumeStatus && (
+  <div
+    role="status"
+    aria-live="polite"
+    style={{
+      background: '#EFF6FF',
+      color: '#1D4ED8',
+      padding: '14px 18px',
+      borderRadius: '10px',
+      marginTop: '16px',
+      fontSize: '14px',
+      fontWeight: '600',
+      border: '1px solid #BFDBFE',
+    }}
+  >
+    {resumeStatus}
+  </div>
+)}
+        </div>
+            </div>
+<div style={{
+  background: '#F8FAFC',
+  border: '1px solid #DBEAFE',
+  borderRadius: '16px',
+  padding: '24px',
+  marginBottom: '28px',
+  boxShadow: '0 6px 20px rgba(15, 23, 42, 0.06)',
+}}>
+        <h2 style={{
+  display: 'flex',
+  alignItems: 'center',
+  gap: '12px',
+  marginBottom: '24px',
+  color: '#142B49',
+  fontSize: '22px',
+}}>
+  <span style={{
+    background: '#3B73C5',
+    color: '#ffffff',
+    padding: '6px 12px',
+    borderRadius: '8px',
+    fontSize: '14px',
+    fontWeight: '700',
+    whiteSpace: 'nowrap',
+  }}>
+    STEP 02
+  </span>
+  あなたについて
+</h2>
 
         <label>職歴</label>
         <textarea
@@ -321,8 +499,36 @@ alert('PDFの内容をプロフィールに反映しました！')
           value={profile.reason}
           onChange={(e) => updateProfile('reason', e.target.value)}
         />
-
-        <h2>🏢 STEP 3｜選考企業</h2>
+        </div>
+<div style={{
+  background: '#F8FAFC',
+  border: '1px solid #DBEAFE',
+  borderRadius: '16px',
+  padding: '24px',
+  marginBottom: '28px',
+  boxShadow: '0 6px 20px rgba(15, 23, 42, 0.06)',
+}}>
+        <h2 style={{
+  display: 'flex',
+  alignItems: 'center',
+  gap: '12px',
+  marginBottom: '24px',
+  color: '#142B49',
+  fontSize: '22px',
+}}>
+  <span style={{
+    background: '#3B73C5',
+    color: '#ffffff',
+    padding: '6px 12px',
+    borderRadius: '8px',
+    fontSize: '14px',
+    fontWeight: '700',
+    whiteSpace: 'nowrap',
+  }}>
+    STEP 03
+  </span>
+  選考企業
+</h2>
 <label style={{ display: 'block', marginTop: '20px' }}>
   求人票PDF
 </label>
@@ -351,7 +557,7 @@ alert('PDFの内容をプロフィールに反映しました！')
 
     const formData = new FormData()
     formData.append('pdf', file)
-
+setJobStatus('求人票PDFを読み込んでいます…')
     try {
       const response = await fetch('https://interview-ai-ycc4.onrender.com/api/pdf', {
         method: 'POST',
@@ -361,10 +567,11 @@ alert('PDFの内容をプロフィールに反映しました！')
       const data = await response.json()
 
       if (!response.ok) {
+        setJobStatus('求人票PDFの読み取りに失敗しました')
         alert(data.error || '求人票PDFの読み取りに失敗しました')
         return
       }
-
+setJobStatus('AIが求人票を解析しています…')
       const analyzeResponse = await fetch('https://interview-ai-ycc4.onrender.com/api/analyze-job', {
   method: 'POST',
   headers: {
@@ -378,6 +585,7 @@ alert('PDFの内容をプロフィールに反映しました！')
 const analyzedJob = await analyzeResponse.json()
 
 if (!analyzeResponse.ok) {
+  setJobStatus('AIによる求人票解析に失敗しました')
   alert(analyzedJob.error || '求人票の解析に失敗しました')
   return
 }
@@ -395,15 +603,36 @@ company: fallbackCompanyName || prev.company,
 }))
 console.log("企業名:", analyzedJob.companyName)
 
+setJobStatus('求人票の解析が完了しました！')
 alert('求人票の内容を企業情報に反映しました！')
       
     } catch (error) {
       console.error(error)
+      setJobStatus('通信エラーが発生しました')
       alert('求人票PDFサーバーとの通信に失敗しました')
     }
   }}
 />
 </label>
+{jobStatus && (
+  <div
+    role="status"
+    aria-live="polite"
+    style={{
+      background: '#EFF6FF',
+      color: '#1D4ED8',
+      padding: '14px 18px',
+      borderRadius: '10px',
+      marginTop: '16px',
+      marginBottom: '20px',
+      fontSize: '14px',
+      fontWeight: '600',
+      border: '1px solid #BFDBFE',
+    }}
+  >
+    {jobStatus}
+  </div>
+)}
         <label>志望企業</label>
         
         <input
@@ -436,6 +665,8 @@ alert('求人票の内容を企業情報に反映しました！')
         >
           面接を開始する →
         </button>
+
+        </div>
       </div>
     </div>
   )
@@ -444,19 +675,20 @@ alert('求人票の内容を企業情報に反映しました！')
 const styles = {
   container: {
     minHeight: '100vh',
-    background: '#f5f7fa',
+    background: '#0B1220',
     padding: '40px 20px',
     fontFamily: 'Arial, sans-serif',
   },
 
-  card: {
-    maxWidth: '800px',
-    margin: '0 auto',
-    background: '#ffffff',
-    padding: '40px',
-    borderRadius: '16px',
-    boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
-  },
+ card: {
+  maxWidth: '960px',
+  margin: '0 auto',
+  background: '#ffffff',
+  padding: '48px',
+  borderRadius: '20px',
+  border: '1px solid #e2e8f0',
+  boxShadow: '0 20px 60px rgba(0,0,0,0.15)',
+},
 
   subTitle: {
     color: '#666',
@@ -476,19 +708,25 @@ const styles = {
     color: '#888',
   },
 
-  questionBox: {
-    background: '#f5f7fa',
-    padding: '25px',
-    borderRadius: '12px',
-    marginBottom: '20px',
-  },
+ questionBox: {
+  background: '#F8FAFC',
+  padding: '28px',
+  borderRadius: '14px',
+  marginBottom: '24px',
+  border: '1px solid #E2E8F0',
+  borderLeft: '5px solid #3B73C5',
+  boxShadow: '0 6px 20px rgba(15, 23, 42, 0.05)',
+},
 
   answerBox: {
-    background: '#eef7ff',
-    padding: '25px',
-    borderRadius: '12px',
-    marginBottom: '25px',
-  },
+  background: '#EFF6FF',
+  padding: '28px',
+  borderRadius: '14px',
+  marginBottom: '25px',
+  border: '1px solid #BFDBFE',
+  borderLeft: '5px solid #2563EB',
+  boxShadow: '0 6px 20px rgba(15, 23, 42, 0.05)',
+},
 
   mainButton: {
     padding: '12px 20px',
@@ -497,18 +735,20 @@ const styles = {
     cursor: 'pointer',
     marginBottom: '20px',
   },
-
-  startButton: {
-    width: '100%',
-    padding: '16px',
-    marginTop: '30px',
-    background: '#111827',
-    color: '#fff',
-    border: 'none',
-    borderRadius: '10px',
-    fontSize: '18px',
-    cursor: 'pointer',
-  },companyCard: {
+startButton: {
+  width: '100%',
+  padding: '18px',
+  marginTop: '30px',
+  background: '#3B73C5',
+  color: '#ffffff',
+  border: 'none',
+  borderRadius: '12px',
+  fontSize: '18px',
+  fontWeight: '700',
+  cursor: 'pointer',
+  boxShadow: '0 6px 18px rgba(59, 115, 197, 0.25)',
+},
+  companyCard: {
     background: '#f0f7ff',
     border: '1px solid #dbeafe',
     borderRadius: '12px',
