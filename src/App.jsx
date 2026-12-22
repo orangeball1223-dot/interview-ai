@@ -267,7 +267,10 @@ setHistory((prev) => [
         alert('AIとの通信に失敗しました')
       }
     }
-
+recognition.onerror = (event) => {
+  console.error('音声認識エラー:', event.error)
+  alert('音声認識エラー: ' + event.error)
+}
     recognition.start()
   }}
 >
